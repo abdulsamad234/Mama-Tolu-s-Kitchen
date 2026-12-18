@@ -1,0 +1,231 @@
+<!DOCTYPE html>
+<html lang="en">
+<head>
+  <meta charset="UTF-8">
+  <meta name="viewport" content="width=device-width, initial-scale=1">
+  <title>Mama Tolu's Kitchen – Order</title>
+  <link rel="stylesheet" href="https://cdnjs.cloudflare.com/ajax/libs/font-awesome/6.5.1/css/all.min.css">
+  <style>
+    * { box-sizing: border-box; }
+
+    body {
+      margin: 0;
+      font-family: system-ui, -apple-system, "Segoe UI", Roboto, sans-serif;
+      background: #fff8ef;
+      color: #2b1d12;
+      padding-bottom: 150px; /* room for the bottom bar */
+    }
+
+    header {
+      background: linear-gradient(135deg, #e8590c, #c92a2a);
+      color: #fff;
+      padding: 32px 20px 28px;
+      text-align: center;
+    }
+    header h1 { margin: 0; font-size: 1.8rem; }
+    header p  { margin: 6px 0 0; opacity: 0.9; }
+
+    main { max-width: 520px; margin: 0 auto; padding: 20px 16px; }
+
+    h2 { font-size: 1.1rem; margin: 24px 0 12px; }
+
+    .dish {
+      display: flex;
+      align-items: center;
+      justify-content: space-between;
+      gap: 12px;
+      background: #fff;
+      border-radius: 14px;
+      padding: 14px 16px;
+      margin-bottom: 10px;
+      box-shadow: 0 2px 8px rgba(0,0,0,0.06);
+    }
+    .dish strong { display: block; font-size: 1.05rem; }
+    .dish span   { color: #8a6a50; font-size: 0.95rem; }
+
+    .qty { display: flex; align-items: center; gap: 6px; }
+    .qty button {
+      width: 40px; height: 40px;
+      border: none; border-radius: 50%;
+      background: #ffe8cc; color: #c2410c;
+      font-size: 1.4rem; font-weight: bold;
+      cursor: pointer;
+    }
+    .qty button:active { transform: scale(0.92); }
+    .qty input {
+      width: 48px; height: 40px;
+      text-align: center; font-size: 1.1rem;
+      border: 1px solid #e5d5c5; border-radius: 10px;
+    }
+
+    label { display: block; font-weight: 600; margin: 14px 0 6px; }
+    input[type="text"], textarea {
+      width: 100%;
+      padding: 12px 14px;
+      font-size: 1rem; /* 16px stops iPhones zooming in */
+      font-family: inherit;
+      border: 1px solid #e5d5c5;
+      border-radius: 12px;
+      background: #fff;
+    }
+    textarea { min-height: 80px; resize: vertical; }
+    input:focus, textarea:focus { outline: 2px solid #e8590c; border-color: transparent; }
+
+    .bar {
+      position: fixed; left: 0; right: 0; bottom: 0;
+      background: #fff;
+      box-shadow: 0 -4px 16px rgba(0,0,0,0.08);
+      padding: 12px 16px calc(12px + env(safe-area-inset-bottom));
+    }
+    .bar-inner { max-width: 520px; margin: 0 auto; }
+    .total-row {
+      display: flex; justify-content: space-between;
+      font-size: 1.15rem; margin-bottom: 10px;
+    }
+    #total { font-weight: 800; }
+    #order {
+      width: 100%;
+      padding: 15px;
+      border: none; border-radius: 14px;
+      background: #25d366; color: #fff;
+      font-size: 1.1rem; font-weight: 700;
+      cursor: pointer;
+      display: flex;
+      align-items: center;
+      justify-content: center;
+      gap: 10px;
+    }
+    #order i { font-size: 1.5rem; }
+    #order:active { background: #1ebe5a; }
+    #note { color: #c92a2a; font-size: 0.9rem; margin: 8px 0 0; min-height: 1em; }
+  </style>
+</head>
+<body>
+
+  <header>
+    <h1>Mama Tolu's Kitchen</h1>
+    <p>Home-cooked Nigerian food</p>
+  </header>
+
+  <main>
+    <h2>Menu</h2>
+
+    <div class="dish">
+      <div><strong>Jollof rice</strong><span>₦1,500</span></div>
+      <div class="qty">
+        <button type="button" class="minus" aria-label="One less Jollof rice">−</button>
+        <input type="number" min="0" value="0" inputmode="numeric" data-name="Jollof rice" data-price="1500" aria-label="Jollof rice quantity">
+        <button type="button" class="plus" aria-label="One more Jollof rice">+</button>
+      </div>
+    </div>
+
+    <div class="dish">
+      <div><strong>Fried rice</strong><span>₦1,500</span></div>
+      <div class="qty">
+        <button type="button" class="minus" aria-label="One less Fried rice">−</button>
+        <input type="number" min="0" value="0" inputmode="numeric" data-name="Fried rice" data-price="1500" aria-label="Fried rice quantity">
+        <button type="button" class="plus" aria-label="One more Fried rice">+</button>
+      </div>
+    </div>
+
+    <div class="dish">
+      <div><strong>Chicken</strong><span>₦2,000</span></div>
+      <div class="qty">
+        <button type="button" class="minus" aria-label="One less Chicken">−</button>
+        <input type="number" min="0" value="0" inputmode="numeric" data-name="Chicken" data-price="2000" aria-label="Chicken quantity">
+        <button type="button" class="plus" aria-label="One more Chicken">+</button>
+      </div>
+    </div>
+
+    <div class="dish">
+      <div><strong>Plantain</strong><span>₦500</span></div>
+      <div class="qty">
+        <button type="button" class="minus" aria-label="One less Plantain">−</button>
+        <input type="number" min="0" value="0" inputmode="numeric" data-name="Plantain" data-price="500" aria-label="Plantain quantity">
+        <button type="button" class="plus" aria-label="One more Plantain">+</button>
+      </div>
+    </div>
+
+    <h2>Your details</h2>
+    <label for="name">Name</label>
+    <input type="text" id="name" autocomplete="name" placeholder="e.g. Adaeze Okafor">
+
+    <label for="address">Delivery address</label>
+    <textarea id="address" autocomplete="street-address" placeholder="House number, street, area"></textarea>
+  </main>
+
+  <div class="bar">
+    <div class="bar-inner">
+      <div class="total-row"><span>Total</span><span id="total">₦0</span></div>
+      <button type="button" id="order"><i class="fa-brands fa-whatsapp" aria-hidden="true"></i>Order on WhatsApp</button>
+      <p id="note"></p>
+    </div>
+  </div>
+
+  <script>
+    const phone = "905488457074";
+    const qtyInputs = document.querySelectorAll(".qty input");
+    const nameInput = document.getElementById("name");
+    const addressInput = document.getElementById("address");
+    const totalText = document.getElementById("total");
+    const orderButton = document.getElementById("order");
+    const note = document.getElementById("note");
+
+    function naira(amount) {
+      return "₦" + amount.toLocaleString("en-NG");
+    }
+
+    function getQty(input) {
+      const n = parseInt(input.value, 10);
+      return n > 0 ? n : 0;
+    }
+
+    function updateTotal() {
+      let total = 0;
+      qtyInputs.forEach(function (input) {
+        total += getQty(input) * Number(input.dataset.price);
+      });
+      totalText.textContent = naira(total);
+      return total;
+    }
+
+    document.querySelectorAll(".qty button").forEach(function (button) {
+      button.addEventListener("click", function () {
+        const input = button.parentElement.querySelector("input");
+        const change = button.classList.contains("plus") ? 1 : -1;
+        input.value = Math.max(0, getQty(input) + change);
+        updateTotal();
+      });
+    });
+
+    qtyInputs.forEach(function (input) {
+      input.addEventListener("input", updateTotal);
+    });
+
+    orderButton.addEventListener("click", function () {
+      const total = updateTotal();
+      const name = nameInput.value.trim();
+      const address = addressInput.value.trim();
+
+      if (total === 0 || name === "" || address === "") {
+        note.textContent = "Please add at least one dish, your name and your address.";
+        return;
+      }
+      note.textContent = "";
+
+      let text = "Hello Mama Tolu's Kitchen, I'd like to order:\n";
+      qtyInputs.forEach(function (input) {
+        const qty = getQty(input);
+        if (qty > 0) {
+          text += "- " + qty + " x " + input.dataset.name + " = " + naira(qty * Number(input.dataset.price)) + "\n";
+        }
+      });
+      text += "\nTotal: " + naira(total);
+      text += "\nName: " + name;
+      text += "\nAddress: " + address;
+
+      window.open("https://wa.me/" + phone + "?text=" + encodeURIComponent(text), "_blank");
+    });
+  </script>
+</body>
+</html>
